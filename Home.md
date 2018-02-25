@@ -1,4 +1,8 @@
-Welcome to the reactivity wiki! Reactivity is a massive refactor of [GWTP](https://github.com/ArcBees/GWTP), the final goal is to make it a reactive friendly MVP library, but before that, I want to clean up some old APIs and avoid the necessity of code generation. There is a pretty important premise, this lib depends directly on dagger 2 (IoC) and RxJava (Async).
+Welcome to the reactivity wiki! Reactivity is a port of [GWTP](https://github.com/ArcBees/GWTP), the final goal is to make it a reactive friendly MVP library, but before that, I want to clean up some old APIs and avoid the necessity of code generation (as much as possible 😉). 
+
+There is an important premise, this lib depends directly on [Dagger](https://google.github.io/dagger/) (IoC) and [RxJava](https://github.com/ReactiveX/RxJava) (Async). I hope (in my projects it's true 😬) this will simplify the library implementation and usage. 
+* **Dagger** is used because IoC is almost mandatory for big projects and dagger 2 uses code generation which is GWT friendly. 
+* **RxJava** is used because I really think that presenters behaviors definitions are much richer and descriptive using reactive code like the one RxJava exposes. Also, until you get forced to use RxJava, you can unify all callbacks strategies using RxJava (like browser events, widgets events, requests, timers… anything that responds with callback, promises or any kind of async response), and this end up being super handy because you can finally mix all those async (or maybe sync but callback based, yep this happens a lot too). So just to be clear, *DO NOT EVER* create a functional interface if you are going to use reactivity, all callback/async action should be a RxJava type. 
 
 ##  Differences with GWTP
 In general, the idea is exactly the same. There are Places that reveal Presenters which has a View. The Presenter may have a parent or may reveal a child in a slot.
